@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://adityadhodad012-ui.github.io/creator-toolkit-app/sitemap.xml
