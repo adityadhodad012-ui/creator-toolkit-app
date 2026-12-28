@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creator Toolkit — Hindi/Hinglish Video Creators ke liye Free Tools</title>
+<meta name="description" content="Free browser tools for Hindi/Hinglish video creators: subtitle cleaner, Hindi TTS prep, thumbnail checker, script duration estimator. No login, no upload — sab kuch browser me.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🎬 Creator Toolkit</h1>
+  <p>Hindi/Hinglish video creators ke liye 4 free tools — bina login, bina upload.<br>
+     Sab kuch tumhare browser me chalta hai, file kahin nahi jaati.</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="srt">🧹 Subtitle Cleaner</button>
+  <button class="tab" data-tab="tts">🔊 Hindi TTS Prep</button>
+  <button class="tab" data-tab="thumb">🖼️ Thumbnail Checker</button>
+  <button class="tab" data-tab="dur">⏱️ Duration Estimator</button>
+</nav>
+
+<main>
+  <!-- 1) Subtitle Cleaner -->
+  <section class="panel active" id="panel-srt">
+    <h2>Subtitle Cleaner</h2>
+    <p class="muted">Problem: auto-captions overlap hote hain, lines bohot lambi hoti hain,
+       "hmm/uh" wale cues reh jaate hain. SRT paste karo — saaf karke download kar lo.</p>
+    <label>SRT file choose karo
+      <input type="file" id="srt-file" accept=".srt,.txt">
+    </label>
+    <label>Ya SRT yahan paste karo
+      <textarea id="srt-input" rows="8" placeholder="1&#10;00:00:00,000 --> 00:00:02,000&#10;Namaste doston..."></textarea>
+    </label>
+    <div class="row">
+      <label>Ek line me max characters
+        <input type="number" id="srt-max" value="32" min="16" max="60">
+      </label>
+      <label class="check">
+        <input type="checkbox" id="srt-filler" checked> Filler cues hatao (hmm, uh)
+      </label>
+    </div>
+    <div class="row">
+      <button class="primary" id="srt-clean">Clean karo</button>
+      <button id="srt-download">⬇️ Cleaned SRT download</button>
+      <button id="srt-sample">Sample try karo</button>
+    </div>
+    <p id="srt-stats" class="stats"></p>
+    <label>Cleaned SRT
+      <textarea id="srt-output" rows="8" readonly></textarea>
+    </label>
+  </section>
+
+  <!-- 2) Hindi TTS Prep -->
+  <section class="panel" id="panel-tts">
+    <h2>Hindi TTS Prep</h2>
+    <p class="muted">Problem: TTS engine "₹499" aur "25%" galat bolta hai.
+       Script paste karo — numbers Hindi shabdon me badal jayenge, phir copy karke TTS me daal do.</p>
+    <label>Script yahan paste karo
+      <textarea id="tts-input" rows="6" placeholder="कीमत सिर्फ ₹499 है, छूट 25% तक!"></textarea>
+    </label>
+    <div class="row">
+      <button class="primary" id="tts-run">TTS ke liye taiyaar karo</button>
+      <button id="tts-copy">📋 Copy karo</button>
+      <button id="tts-sample">Sample try karo</button>
+    </div>
+    <label>Taiyaar script
+      <textarea id="tts-output" rows="6" readonly></textarea>
+    </label>
+  </section>
+
+  <!-- 3) Thumbnail Checker -->
+  <section class="panel" id="panel-thumb">
+    <h2>Thumbnail Checker</h2>
+    <p class="muted">Problem: thumbnail upload ke baad pata chalta hai size galat tha ya file 2 MB se badi thi.
+       Pehle yahan check kar lo — YouTube ko 1280×720, 16:9, 2 MB se kam chahiye.</p>
+    <label>Thumbnail image choose karo
+      <input type="file" id="thumb-file" accept="image/*">
+    </label>
+    <img id="thumb-preview" alt="Thumbnail preview" style="display:none">
+    <div id="thumb-result" class="stats"></div>
+  </section>
+
+  <!-- 4) Script Duration Estimator -->
+  <section class="panel" id="panel-dur">
+    <h2>Script Duration Estimator</h2>
+    <p class="muted">Problem: script likhne ke baad pata nahi video kitni lambi banegi.
+       Script paste karo, bolne ki speed set karo — duration mil jayega.</p>
+    <label>Script yahan paste karo
+      <textarea id="dur-input" rows="8" placeholder="Apni poori script yahan paste karo..."></textarea>
+    </label>
+    <label>Bolne ki speed: <span id="dur-wpm-label">140 words/minute</span>
+      <input type="range" id="dur-wpm" min="80" max="220" value="140">
+    </label>
+    <div id="dur-result" class="stats"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Creator Toolkit — free &amp; open source (MIT). Koi data collect nahi hota, sab browser me chalta hai.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
